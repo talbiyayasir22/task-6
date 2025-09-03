@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fibonacci Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+      background: #fff7f0;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      width: 380px;
+      margin: auto;
+      box-shadow: 0px 4px 10px rgba(0,0,0,0.2);
+    }
+    input {
+      width: 90%;
+      padding: 8px;
+      margin: 10px 0;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+    button {
+      background: #ff9800;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #e68900;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>Fibonacci Calculator</h2>
+    <input type="number" id="numInput" placeholder="Enter n-th term">
+    <br>
+    <button onclick="fibonacci()">Find Fibonacci</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function fibonacci() {
+      let n = parseInt(document.getElementById("numInput").value);
+
+      if (isNaN(n) || n < 0) {
+        document.getElementById("result").innerText = "Please enter a valid non-negative number!";
+        return;
+      }
+
+      let a = 0, b = 1, next;
+
+      if (n === 0) {
+        document.getElementById("result").innerText = "Fibonacci(0) = 0";
+        return;
+      }
+      if (n === 1) {
+        document.getElementById("result").innerText = "Fibonacci(1) = 1";
+        return;
+      }
+
+      for (let i = 2; i <= n; i++) {
+        next = a + b;
+        a = b;
+        b = next;
+      }
+
+      document.getElementById("result").innerText = `Fibonacci(${n}) = ${b}`;
+    }
+  </script>
+</body>
+</html>
